@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08121e">
+<title>MADO | Winter Space</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{background:transparent;color:#eaf5ff;font-family:Georgia,serif;display:grid;place-items:center}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:10}
+.space{position:relative;width:min(330px,94vw);height:min(690px,98vh);min-height:450px;overflow:hidden;border:1px solid #a9c9df;border-radius:25px;background:radial-gradient(ellipse at 50% 0%,#29445a 0,transparent 42%),linear-gradient(160deg,#111f2d,#050a11 55%,#142b3e);box-shadow:0 0 28px #8fc9ed55,inset 0 0 35px #b9e3ff18}
+.space:before{content:"";position:absolute;inset:8px;border:1px solid #c5e4fa44;border-radius:19px;pointer-events:none}
+.inner{height:100%;position:relative;z-index:2;display:flex;align-items:center;flex-direction:column;padding:26px 18px 18px;text-align:center}
+.top{font:10px Arial,sans-serif;letter-spacing:4px;color:#a9c8df}
+.clock{font-size:43px;letter-spacing:3px;margin-top:15px;text-shadow:0 0 18px #b9e5ff88}
+.date{font:10px Arial,sans-serif;letter-spacing:2px;color:#a8c4d9;margin-top:5px}
+.line{height:1px;width:80px;background:linear-gradient(90deg,transparent,#c9eaff,transparent);margin:21px 0}
+.name{font-size:34px;letter-spacing:7px;text-transform:uppercase;text-shadow:0 0 18px #b6e3ff88}
+.tag{font:9px Arial,sans-serif;letter-spacing:3px;color:#a8c6dc;margin-top:8px}
+.emblem{width:140px;height:140px;border:1px solid #c4e3f477;border-radius:50%;display:grid;place-items:center;margin:23px 0 17px;background:radial-gradient(circle at 35% 25%,#cdeaff44,#12283a 68%,#07101a);box-shadow:0 0 0 8px #b7e3ff0a,0 0 28px #9dd9ff33}
+.emblem span{font-size:55px;color:#d7efff;text-shadow:0 0 20px #bde5ff}
+.social{display:flex;gap:12px;margin:2px 0 17px}
+.social a{width:34px;height:34px;border:1px solid #b7d8ed88;border-radius:50%;display:grid;place-items:center;text-decoration:none;color:#e7f5ff;background:#c9eaff0d;font:12px Arial,sans-serif}
+.social a:hover{background:#c9eaff33}
+.gallery{display:flex;gap:9px}
+.tile{width:70px;height:82px;border:1px solid #badcf088;border-radius:7px;display:grid;place-items:center;text-decoration:none;color:#e4f4ff;font:9px Arial,sans-serif;letter-spacing:1px;background:linear-gradient(145deg,#57748a,#14283b 60%,#09121d)}
+.tile:nth-child(2){background:linear-gradient(145deg,#9bb3c4,#243c50 60%,#101b27)}
+.tile:nth-child(3){background:linear-gradient(145deg,#1a344a,#6d879a 58%,#0a1420)}
+.foot{margin-top:auto;color:#91b3cb;font:9px Arial,sans-serif;letter-spacing:4px}
+a:focus-visible{outline:2px solid white;outline-offset:3px}
+@media(max-height:520px){
+.inner{padding-top:12px}
+.clock{font-size:32px;margin-top:8px}
+.line{margin:12px}
+.emblem{width:92px;height:92px;margin:10px}
+.emblem span{font-size:36px}
+.tile{height:56px}
+}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<main class="space">
+<div class="inner">
+<div class="top">A LITTLE WINTER WORLD</div>
+<div class="clock" id="clock">00:00</div>
+<div class="date" id="date">22 DECEMBER</div>
+<div class="line"></div>
+<div class="name">MADO</div>
+<div class="tag">UNDER THE WINTER SKY</div>
+<div class="emblem"><span>❄</span></div>
+<nav class="social">
+<a href="#" title="Instagram">ig</a>
+<a href="#" title="Facebook">f</a>
+<a href="#" title="YouTube">▶</a>
+<a href="#" title="Music">♫</a>
+</nav>
+<div class="gallery">
+<a class="tile" href="#">PHOTO 01</a>
+<a class="tile" href="#">PHOTO 02</a>
+<a class="tile" href="#">PHOTO 03</a>
+</div>
+<div class="foot">✦ LET IT SNOW ✦</div>
+</div>
+</main>
+<script>
+const clock=document.getElementById('clock'),date=document.getElementById('date');
+function update(){
+let d=new Date();
+clock.textContent=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',hour12:false});
+date.textContent=d.toLocaleDateString('en-GB',{weekday:'long',day:'2-digit',month:'long'}).toUpperCase()
+}
+update();
+setInterval(update,1000);
+const c=document.getElementById('snow'),ctx=c.getContext('2d');
+let w=0,h=0,flakes=[];
+function resize(){
+let r=devicePixelRatio||1;
+w=c.width=innerWidth*r;
+h=c.height=innerHeight*r;
+c.style.width=innerWidth+'px';
+c.style.height=innerHeight+'px';
+flakes=Array.from({length:95},()=>({x:Math.random()*w,y:Math.random()*h,r:(Math.random()*1.8+.5)*r,v:(Math.random()*1.2+.45)*r,dx:(Math.random()-.5)*.45*r}))
+}
+function draw(){
+ctx.clearRect(0,0,w,h);
+ctx.fillStyle='rgba(235,247,255,.86)';
+for(let f of flakes){
+ctx.beginPath();
+ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
+ctx.fill();
+f.y+=f.v;
+f.x+=f.dx;
+if(f.y>h+4){f.y=-4;f.x=Math.random()*w}
+if(f.x<0)f.x=w;
+if(f.x>w)f.x=0
+}
+requestAnimationFrame(draw)
+}
+addEventListener('resize',resize);
+resize();
+draw();
+</script>
+</body>
+</html>
